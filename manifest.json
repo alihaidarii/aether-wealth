@@ -1,0 +1,19 @@
+{
+  "name": "AETHER // Wealth OS",
+  "short_name": "AETHER",
+  "description": "Futuristic personal financial planner with cash flow tracking, 50/30/20 budgeting, FIRE forecasting, and debt optimization.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

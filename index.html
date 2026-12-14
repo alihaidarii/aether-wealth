@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AETHER // Futuristic Personal Financial Planner</title>
+  <meta name="description" content="Futuristic, practical personal financial planner with cash flow tracking, budgeting, FIRE wealth forecasting, goal telemetry, and debt optimization." />
+  <meta name="theme-color" content="#050811" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AETHER" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Ambient futuristic backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-emerald"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <defs>
+                <linearGradient id="aetherGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="55%" stop-color="#8b5cf6" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="32" height="32" rx="10" stroke="url(#aetherGrad)" stroke-width="2" fill="rgba(34,211,238,0.08)" />
+              <path d="M18 8L27 26H22.6L18 16.4L13.4 26H9L18 8Z" fill="url(#aetherGrad)" />
+              <circle cx="18" cy="23.5" r="2.2" fill="#22d3ee" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">AETHER</span>
+            <span class="brand-sub">WEALTH OS v2.6</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Planner modules">
+        <button class="nav-item active" data-view="dashboard" role="tab" aria-selected="true">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="2" />
+              <rect x="14" y="3" width="7" height="5" rx="2" />
+              <rect x="14" y="12" width="7" height="9" rx="2" />
+              <rect x="3" y="16" width="7" height="5" rx="2" />
+            </svg>
+          </span>
+          <span class="nav-label">Command Center</span>
+        </button>
+
+        <button class="nav-item" data-view="cashflow" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </span>
+          <span class="nav-label">Cash Flow &amp; Budget</span>
+        </button>
+
+        <button class="nav-item" data-view="forecast" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+              <polyline points="16 7 22 7 22 13" />
+            </svg>
+          </span>
+          <span class="nav-label">Wealth Forecast</span>
+        </button>
+
+        <button class="nav-item" data-view="goals" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="5" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="nav-label">Goals &amp; Debt Lab</span>
+        </button>
+
+        <button class="nav-item" data-view="portfolio" role="tab" aria-selected="false">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </span>
+          <span class="nav-label">Accounts &amp; Net Worth</span>
+        </button>
+      </nav>
+
+      <!-- Live Financial Pulse Widget in Sidebar -->
+      <div class="sidebar-pulse">
+        <div class="pulse-header">
+          <span class="status-dot"></span>
+          <span>FINANCIAL PULSE</span>
+          <span class="mono pulse-score" id="sidebarHealthScore">--</span>
+        </div>
+        <div class="pulse-bar">
+          <div class="pulse-fill" id="sidebarHealthBar" style="width: 0%"></div>
+        </div>
+        <p class="pulse-caption" id="sidebarHealthLabel">Calculating telemetry...</p>
+      </div>
+
+      <!-- Data Portability Controls -->
+      <div class="sidebar-footer">
+        <div class="utility-row">
+          <button class="btn-ghost-sm" id="exportJsonBtn" title="Export full JSON backup">Export Backup</button>
+          <label class="btn-ghost-sm file-label" title="Import JSON backup">
+            Import
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+        </div>
+        <div class="utility-row">
+          <button class="btn-ghost-sm" id="exportCsvBtn" title="Download transactions CSV">CSV Ledger</button>
+          <button class="btn-ghost-sm danger-text" id="resetDataBtn" title="Reset or clear planner data">Data Menu</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-container">
+      <!-- Top Command Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Command Center</h1>
+            <p class="page-subtitle" id="pageSubtitle">Real-time wealth telemetry, cash flow velocity &amp; predictive insights</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="select-pill" title="Display Currency">
+            <span class="pill-label">CCY</span>
+            <select id="currencySelect" aria-label="Currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="MYR">MYR (RM)</option>
+              <option value="SGD">SGD (S$)</option>
+              <option value="JPY">JPY (¥)</option>
+            </select>
+          </div>
+
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+            <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" hidden>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <button class="btn-primary" id="quickAddTxBtn">
+            <span class="btn-plus">+</span>
+            <span>Log Entry</span>
+            <kbd class="kbd-hint">N</kbd>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Views -->
+      <main class="content-area">
+        <!-- ==================== VIEW 1: COMMAND CENTER ==================== -->
+        <section class="view active" id="view-dashboard" role="tabpanel">
+          <!-- KPI Telemetry Strip -->
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <!-- Primary Analytics Grid -->
+          <div class="grid-12">
+            <article class="glass-card col-8">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">TRAJECTORY ENGINE</span>
+                  <h2 class="card-title">Net Worth &amp; Growth Velocity</h2>
+                </div>
+                <div class="segmented" id="trajectoryRangeControl">
+                  <button class="seg-btn" data-range="6">6M</button>
+                  <button class="seg-btn active" data-range="12">1Y</button>
+                  <button class="seg-btn" data-range="60">5Y</button>
+                  <button class="seg-btn" data-range="120">10Y</button>
+                </div>
+              </div>
+              <div class="chart-wrap tall">
+                <canvas id="netWorthChart"></canvas>
+                <div class="chart-tooltip" id="netWorthTooltip" hidden></div>
+              </div>
+            </article>
+
+            <article class="glass-card col-4">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">PORTFOLIO MIX</span>
+                  <h2 class="card-title">Asset Allocation</h2>
+                </div>
+                <button class="link-btn" data-jump="portfolio">Manage &rarr;</button>
+              </div>
+              <div class="donut-container">
+                <canvas id="allocationChart"></canvas>
+                <div class="donut-center">
+                  <span class="donut-label">Total Assets</span>
+                  <strong class="mono donut-value" id="donutTotalAssets">$0</strong>
+                </div>
+              </div>
+              <div class="legend-list" id="allocationLegend"></div>
+            </article>
+          </div>
+
+          <!-- Secondary Insights & Activity Row -->
+          <div class="grid-12">
+            <article class="glass-card col-5">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">AETHER ADVISORY</span>
+                  <h2 class="card-title">Smart Financial Diagnostics</h2>
+                </div>
+                <span class="badge badge-cyan mono" id="healthScoreBadge">Score --/100</span>
+              </div>
+              <div class="insights-list" id="smartInsightsList"></div>
+            </article>
+
+            <article class="glass-card col-7">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">LIVE LEDGER</span>
+                  <h2 class="card-title">Recent Cash Flow Activity</h2>
+                </div>
+                <button class="link-btn" data-jump="cashflow">Full Ledger &rarr;</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Category</th>
+                      <th>Date</th>
+                      <th class="num">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentTxBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: CASH FLOW & BUDGET ==================== -->
+        <section class="view" id="view-cashflow" role="tabpanel">
+          <!-- 50/30/20 Smart Budget Split -->
+          <div class="grid-12">
+            <article class="glass-card col-7">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">ADAPTIVE ALLOCATION</span>
+                  <h2 class="card-title">50 / 30 / 20 Cash Flow Architecture</h2>
+                </div>
+                <span class="badge badge-emerald mono" id="cashflowNetBadge">Net +$0/mo</span>
+              </div>
+              <div class="rule-bars" id="budgetRuleBars"></div>
+              <div class="divider"></div>
+              <div class="category-budgets-header">
+                <h3 class="sub-heading">Monthly Category Envelopes</h3>
+                <button class="btn-ghost-sm" id="addBudgetCatBtn">+ Set Budget Limit</button>
+              </div>
+              <div class="budget-grid" id="categoryBudgetsGrid"></div>
+            </article>
+
+            <article class="glass-card col-5">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">FIXED OBLIGATIONS</span>
+                  <h2 class="card-title">Recurring Bills &amp; Subscriptions</h2>
+                </div>
+                <button class="btn-ghost-sm" id="addRecurringBtn">+ Add Bill</button>
+              </div>
+              <div class="recurring-summary" id="recurringSummary"></div>
+              <div class="recurring-list" id="recurringList"></div>
+            </article>
+          </div>
+
+          <!-- Full Filterable Transaction Ledger -->
+          <article class="glass-card">
+            <div class="card-header wrap-header">
+              <div>
+                <span class="eyebrow">TRANSACTION STREAM</span>
+                <h2 class="card-title">Complete Ledger</h2>
+              </div>
+              <div class="filter-bar">
+                <input type="search" id="txSearchInput" class="input-field compact" placeholder="Search merchant, notes..." />
+                <select id="txTypeFilter" class="input-field compact" aria-label="Filter by type">
+                  <option value="all">All Types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                  <option value="investment">Investment / Savings</option>
+                </select>
+                <select id="txCategoryFilter" class="input-field compact" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                </select>
+                <button class="btn-primary compact-btn" id="ledgerAddTxBtn">+ New Entry</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Bucket</th>
+                    <th class="num">Amount</th>
+                    <th class="num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="fullTxBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== VIEW 3: WEALTH FORECAST ==================== -->
+        <section class="view" id="view-forecast" role="tabpanel">
+          <div class="grid-12">
+            <!-- Simulator Controls -->
+            <article class="glass-card col-4">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">QUANTUM PARAMETERS</span>
+                  <h2 class="card-title">Compounding Simulator</h2>
+                </div>
+              </div>
+
+              <div class="preset-row">
+                <button class="chip-btn" data-preset="conservative">Conservative 5%</button>
+                <button class="chip-btn active" data-preset="balanced">Balanced 7.5%</button>
+                <button class="chip-btn" data-preset="growth">Growth 10%</button>
+              </div>
+
+              <div class="slider-stack">
+                <div class="control-group">
+                  <div class="control-label">
+                    <label for="simStartCapital">Starting Invested Capital</label>
+                    <span class="mono accent-cyan" id="simStartCapitalVal">$0</span>
+                  </div>
+                  <input type="range" id="simStartCapital" min="0" max="500000" step="1000" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <label for="simMonthlyContrib">Monthly Investment</label>
+                    <span class="mono accent-emerald" id="simMonthlyContribVal">$0</span>
+                  </div>
+                  <input type="range" id="simMonthlyContrib" min="0" max="15000" step="100" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <label for="simReturnRate">Expected Annual Return</label>
+                    <span class="mono accent-violet" id="simReturnRateVal">7.5%</span>
+                  </div>
+                  <input type="range" id="simReturnRate" min="1" max="15" step="0.5" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <label for="simInflation">Annual Inflation</label>
+                    <span class="mono accent-amber" id="simInflationVal">2.5%</span>
+                  </div>
+                  <input type="range" id="simInflation" min="0" max="8" step="0.25" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <label for="simYears">Time Horizon</label>
+                    <span class="mono" id="simYearsVal">20 yrs</span>
+                  </div>
+                  <input type="range" id="simYears" min="5" max="40" step="1" />
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label">
+                    <label for="simFireTarget">FIRE Target (25× Annual Spend)</label>
+                    <span class="mono accent-cyan" id="simFireTargetVal">$1,200,000</span>
+                  </div>
+                  <input type="range" id="simFireTarget" min="250000" max="5000000" step="50000" />
+                </div>
+
+                <label class="toggle-row">
+                  <span>Adjust for Inflation (Real Purchasing Power)</span>
+                  <input type="checkbox" id="simRealToggle" checked />
+                  <span class="switch-ui"></span>
+                </label>
+
+                <button class="btn-ghost-sm full-width" id="syncForecastFromDataBtn">
+                  Sync Starting Capital &amp; Savings from My Data
+                </button>
+              </div>
+            </article>
+
+            <!-- Forecast Visualization & Milestones -->
+            <article class="glass-card col-8">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">MONTE-INSPIRED PROJECTION</span>
+                  <h2 class="card-title">Projected Wealth Curve &amp; FIRE Horizon</h2>
+                </div>
+                <span class="badge badge-violet mono" id="fireEtaBadge">FIRE in -- yrs</span>
+              </div>
+
+              <div class="forecast-metrics" id="forecastMetrics"></div>
+
+              <div class="chart-wrap extra-tall">
+                <canvas id="forecastChart"></canvas>
+                <div class="chart-tooltip" id="forecastTooltip" hidden></div>
+              </div>
+
+              <div class="milestone-strip" id="forecastMilestones"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: GOALS & DEBT LAB ==================== -->
+        <section class="view" id="view-goals" role="tabpanel">
+          <!-- Financial Goals -->
+          <article class="glass-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">MISSION TELEMETRY</span>
+                <h2 class="card-title">Financial Goals &amp; Funding Velocity</h2>
+              </div>
+              <button class="btn-primary compact-btn" id="addGoalBtn">+ New Goal</button>
+            </div>
+            <div class="goals-grid" id="goalsGrid"></div>
+          </article>
+
+          <!-- Debt Payoff Optimizer -->
+          <div class="grid-12">
+            <article class="glass-card col-5">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">LIABILITY ELIMINATION</span>
+                  <h2 class="card-title">Active Debts</h2>
+                </div>
+                <button class="btn-ghost-sm" id="addDebtBtn">+ Add Debt</button>
+              </div>
+              <div class="debt-list" id="debtList"></div>
+            </article>
+
+            <article class="glass-card col-7">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">PAYOFF STRATEGY LAB</span>
+                  <h2 class="card-title">Avalanche vs. Snowball Optimizer</h2>
+                </div>
+                <div class="segmented" id="debtStrategyToggle">
+                  <button class="seg-btn active" data-strategy="avalanche">Avalanche (Min Interest)</button>
+                  <button class="seg-btn" data-strategy="snowball">Snowball (Quick Wins)</button>
+                </div>
+              </div>
+
+              <div class="control-group compact-slider">
+                <div class="control-label">
+                  <label for="extraDebtPayment">Extra Monthly Debt Accelerator</label>
+                  <span class="mono accent-emerald" id="extraDebtPaymentVal">$250/mo</span>
+                </div>
+                <input type="range" id="extraDebtPayment" min="0" max="3000" step="50" value="250" />
+              </div>
+
+              <div class="debt-comparison" id="debtComparisonCards"></div>
+              <div class="chart-wrap medium">
+                <canvas id="debtChart"></canvas>
+                <div class="chart-tooltip" id="debtTooltip" hidden></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: ACCOUNTS & NET WORTH ==================== -->
+        <section class="view" id="view-portfolio" role="tabpanel">
+          <div class="kpi-grid cols-3" id="portfolioSummaryKpis"></div>
+
+          <div class="grid-12">
+            <article class="glass-card col-6">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">POSITIVE EQUITY</span>
+                  <h2 class="card-title">Assets &amp; Investment Accounts</h2>
+                </div>
+                <button class="btn-primary compact-btn" id="addAssetBtn">+ Add Asset</button>
+              </div>
+              <div class="account-list" id="assetsList"></div>
+            </article>
+
+            <article class="glass-card col-6">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">OBLIGATIONS</span>
+                  <h2 class="card-title">Liabilities &amp; Credit Lines</h2>
+                </div>
+                <button class="btn-ghost-sm" id="addLiabilityBtn">+ Add Liability</button>
+              </div>
+              <div class="account-list" id="liabilitiesList"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Universal Modal Dialog -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="modalEyebrow">AETHER ENTRY</span>
+          <h2 class="modal-title" id="modalTitle">Modal</h2>
+        </div>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Modular Application Scripts (works seamlessly on file:// and http://) -->
+  <script src="js/store.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
